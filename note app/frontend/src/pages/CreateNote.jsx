@@ -32,7 +32,9 @@ function CreateNote() {
             const responce = await fetch("http://localhost:8000/api/notes", {
                 method: "POST",
                 headers: {
-                    "content-type": "application/json"
+                    "content-type": "application/json",
+                    "Authorization": `Bearer ${localStorage.getItem("token")}`
+
                 },
                 body: JSON.stringify({ title, content }),
 
@@ -55,7 +57,7 @@ function CreateNote() {
 
             const data = await responce.json();
             console.log(data, 'note created');
-            navigate("/"); // redirect home
+            navigate("/home"); // redirect home
 
         }
         catch (err) {
@@ -97,7 +99,7 @@ function CreateNote() {
 
                 <div className="flex flex-col m-auto">
                     <div className="my-5">
-                        <Link to="/">
+                        <Link to="/home">
                             <button className="btn">
 
                                 <svg className="w-6 h-6 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">

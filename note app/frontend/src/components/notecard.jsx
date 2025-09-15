@@ -12,15 +12,19 @@ function Notecard() {
     useEffect(() => {
         async function getNotes() {
             try {
-                const responce = await fetch("/api/notes");
+                const responce = await fetch("/api/notes",{
+                    headers : {
+                        "Authorization" : `Bearer ${localStorage.getItem("token")}`
+                    }
+                });
                 if (!responce.ok) {
                     throw new Error(`http error ${responce.status}`)
                 }
                 const data = await responce.json();
                 setGetUserNotes(data)
                 console.log(data);
-                document.getElementById("pageLoader").style.display = "none"
-                document.getElementById("NoNoteFound").style.display = "block"
+                document.getElementById("pageLoader").style.display = "none";
+                // document.getElementById("NoNoteFound").style.display = "block";
             }
             catch (err) {
                 console.error(err)
@@ -38,7 +42,8 @@ function Notecard() {
         try {
             document.getElementById("pageLoader").style.display = "block";
             const responce = await fetch(`/api/notes/${Noteid}`, {
-                method: 'DELETE'
+                method: 'DELETE',
+                headers : {  "Authorization": `Bearer ${localStorage.getItem("token")}`}
             });
 
             if (!responce.ok) {
@@ -126,7 +131,7 @@ function Notecard() {
             </div>
 
 
-            {GetUserNotes.length === 0 && <div id="noNoteFound" style={{display : "none"}}><NoNoteFound /></div>}
+            {GetUserNotes.length === 0 && <div id="noNoteFound"><NoNoteFound /></div>}
         </>
     );
 }

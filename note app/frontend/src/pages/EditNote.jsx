@@ -12,7 +12,11 @@ function EditNote() {
     useEffect(() => {
         async function getNotes() {
             try {
-                const responce = await fetch(`http://localhost:8000/api/notes/${Noteid.id}`);
+                const responce = await fetch(`http://localhost:8000/api/notes/${Noteid.id}`,
+                    {
+                        headers : {  "Authorization": `Bearer ${localStorage.getItem("token")}`}
+                    }
+                );
                 if (!responce.ok) {
                     throw new Error(`http error ${responce.status}`)
                 }
@@ -54,6 +58,7 @@ function EditNote() {
                 method: 'PUT',
                 headers: {
                     "Content-Type": "application/json",
+                      "Authorization": `Bearer ${localStorage.getItem("token")}`
                 },
                 body: JSON.stringify({ title, content }),
             });
@@ -75,7 +80,7 @@ function EditNote() {
             })
             const data = await responce.json();
             console.log(data);
-            navigate("/");
+            navigate("/home");
         }
         catch (err) {
             console.error(err)
@@ -113,7 +118,7 @@ function EditNote() {
 
                 <div className="flex flex-col m-auto">
                     <div className="my-5">
-                        <Link to="/">
+                        <Link to="/home">
                             <button className="btn">
 
                                 <svg className="w-6 h-6 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">

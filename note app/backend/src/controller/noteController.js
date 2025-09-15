@@ -2,7 +2,10 @@ import Note from "../model/note.js";
 
 export const getNotes = async (req, res) => {
     try {
-        const getAllNotes = await Note.find();
+        console.log(req.user._id);
+        console.log("Testing");
+        // const getAllNotes = await Note.find();
+        const getAllNotes = await Note.find({user : req.user._id});
         if (!getAllNotes) {
             return res.status(400).json({ message: 'could not find Notes' });
         }
@@ -34,7 +37,15 @@ export const getnote = async (req, res) => {
 
 export const createNote = async (req, res) => {
     try {
-        const note = await Note.create(req.body);
+        const { title, content } = req.body;
+        console.log("Starting creating");
+        const note = await Note.create({
+            title,
+            content,
+            user : req.user._id
+        });
+        console.log("Ended creating");
+
         if (!note) {
             return res.status(400).json({ message: 'could not create Note' });
         }
@@ -51,7 +62,9 @@ export const createNote = async (req, res) => {
 export const UpdateNote = async (req, res) => {
     try {
         const id = req.params.id;
-        const updatenote = await Note.findByIdAndUpdate(id, req.body, { new: true });
+        const {title,content} = req.body;
+
+        const updatenote = await Note.findByIdAndUpdate(id, {title,content}, { new: true });
         if (!updatenote) {
             return res.status(400).json({ message: 'could not update note' });
         }
@@ -70,7 +83,7 @@ export const deleteNote = async (req, res) => {
     try {
         const id = req.params.id;
         const deletenote = await Note.findByIdAndDelete(id);
-        const getAllNotes = await Note.find();
+        const getAllNotes = await Note.find({user : req.user._id});
         if (!deletenote) {
             return res.status(404).json({ message: 'could not find note' })
         }
